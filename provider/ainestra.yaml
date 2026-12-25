@@ -1,0 +1,50 @@
+background: '#EEF2FF'
+configurate_methods:
+  - predefined-model
+  - customizable-model
+extra:
+  python:
+    model_sources:
+      - models/llm/llm.py
+    provider_source: provider/ainestra.py
+help:
+  title:
+    en_US: Get your API key from Ainestra Cloud
+    zh_Hans: 从 Ainestra Cloud 获取 API Key
+  url:
+    en_US: https://ainestracloud.com/?utm_source=github&utm_medium=oss&utm_campaign=dify-plugin-ainestra
+    zh_Hans: https://ainestracloud.com/zh-hans/?utm_source=github&utm_medium=oss&utm_campaign=dify-plugin-ainestra
+icon_large:
+  en_US: icon.svg
+icon_large_dark:
+  en_US: icon-dark.svg
+icon_small:
+  en_US: icon.svg
+icon_small_dark:
+  en_US: icon-dark.svg
+label:
+  en_US: Ainestra Cloud
+  zh_Hans: Ainestra Cloud
+provider_credential_schema:
+  credential_form_schemas:
+    - label:
+        en_US: API Key
+        zh_Hans: API Key
+      placeholder:
+        en_US: Enter your Ainestra Cloud API Key
+        zh_Hans: 在此输入您的 Ainestra Cloud API Key
+      required: true
+      type: secret-input
+      variable: api_key
+    - label:
+        en_US: API Base URL
+        zh_Hans: API Base URL
+      placeholder:
+        en_US: https://api.ainestracloud.com/v1
+        zh_Hans: https://api.ainestracloud.com/v1
+      required: false
+      default: https://api.ainestracloud.com/v1
+      type: text-input
+      variable: endpoint_url
+supported_model_types:
+  - llm

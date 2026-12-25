@@ -1,0 +1,15 @@
+[project]
+name = "dify-plugin-ainestra"
+version = "1.0.0"
+description = "Official-schema Dify model provider plugin for Ainestra Cloud (Claude, GPT, DeepSeek, GLM, Kimi)."
+license = { file = "LICENSE" }
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dify = ["dify_plugin>=0.2.0"]
+
+[project.urls]
+Repository = "https://github.com/AthrunChen/dify-plugin-ainestra"
+Documentation = "https://docs.ainestracloud.com/?utm_source=github&utm_medium=oss&utm_campaign=dify-plugin-ainestra"
