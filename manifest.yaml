@@ -1,30 +1,47 @@
-meta:
-  arch:
-    - amd64
-    - arm64
-  runner:
-    entrypoint: main
-    language: python
-    version: "3.12"
-  version: 0.0.1
-name: ainestra
+version: 1.1.0
+type: plugin
 author: athrunchen
-icon: icon.svg
-icon_dark: icon-dark.svg
-description:
-  en_US: Ainestra Cloud unified OpenAI-compatible and Anthropic-compatible API gateway serving Claude, GPT, DeepSeek, GLM, and Kimi models under one API key.
-  zh_Hans: Ainestra Cloud 统一多协议 AI 网关，使用单个 API Key 调用 Claude、GPT、DeepSeek、GLM、Kimi 与多模态模型。
+name: ainestra
 label:
   en_US: Ainestra Cloud
   zh_Hans: Ainestra Cloud
+description:
+  en_US: Unified multi-protocol AI gateway (Claude, GPT, Gemini, DeepSeek, GLM, Kimi) on one API key with multi-group route_slug routing, Retry-After pre-commit retries, and automatic fallback model failover.
+  zh_Hans: Ainestra Cloud 统一多协议 AI 网关，使用单个 API Key 调用 Claude、GPT、Gemini、DeepSeek、GLM 与 Kimi，内置多分组 route_slug 路由、Retry-After 幂等重试与主备模型自动故障转移。
+icon: icon.svg
+icon_dark: icon-dark.svg
+tags:
+  - agent
+  - utilities
+created_at: "2026-12-25T14:40:00Z"
+privacy: PRIVACY.md
+repo: https://github.com/AthrunChen/dify-plugin-ainestra
+contact: support@ainestracloud.com
+verified: false
 resource:
   memory: 268435456
   permission:
     model:
-      enabled: false
-type: plugin
+      enabled: true
+      llm: true
+      text_embedding: false
+      rerank: false
+      tts: false
+      speech2text: false
+      moderation: false
+network:
+  domains:
+    - api.ainestracloud.com
 plugins:
   models:
     - provider/ainestra.yaml
-version: 1.0.0
-created_at: 2026-12-25T14:40:00+08:00
+meta:
+  version: 0.0.1
+  minimum_dify_version: "1.0.0"
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main

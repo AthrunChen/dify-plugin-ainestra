@@ -19,3 +19,41 @@ parameter_rules:
     default: 4096
     min: 1
     max: 32768
+  - name: retries
+    label:
+      en_US: Pre-Commit Retries
+      zh_Hans: 幂等重试次数
+    type: int
+    required: false
+    default: 0
+    min: 0
+    max: 3
+    help:
+      en_US: Retries connection failures and HTTP 429/500/502/503 before streaming begins (honors Retry-After, capped at 30s).
+      zh_Hans: 仅在流式输出前对连接失败或 HTTP 429/500/502/503 执行重试（遵循 Retry-After，总等待不超过 30 秒）。
+  - name: fallback_model
+    label:
+      en_US: Fallback Model
+      zh_Hans: 备用故障转移模型
+    type: string
+    required: false
+    options:
+      - claude-fable-5
+      - claude-opus-4-8
+      - deepseek-v4-pro
+      - glm-5.2
+      - gpt-5.6-luna
+      - gpt-5.6-sol
+      - kimi-k3
+    help:
+      en_US: Secondary model invoked once if the primary model fails pre-commit after retries.
+      zh_Hans: 主模型重试后仍失败时，自动切换至该备用模型执行一次故障转移。
+  - name: route_slug
+    label:
+      en_US: Multi-Group Route Slug (Optional)
+      zh_Hans: 多分组路由前缀（可选）
+    type: string
+    required: false
+    help:
+      en_US: Optional Ainestra multi-group route slug prefix (e.g. claude-max or chatgpt-pro).
+      zh_Hans: 可选 Ainestra 多分组聚合 Key 路由前缀（如 claude-max 或 chatgpt-pro）。

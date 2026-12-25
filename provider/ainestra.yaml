@@ -1,3 +1,4 @@
+provider: ainestra
 background: '#EEF2FF'
 configurate_methods:
   - predefined-model
@@ -25,6 +26,9 @@ icon_small_dark:
 label:
   en_US: Ainestra Cloud
   zh_Hans: Ainestra Cloud
+description:
+  en_US: Unified AI API gateway supporting single-group and multi-group (route_slug/model) keys with pre-commit retries and fallback failover.
+  zh_Hans: 统一多协议 AI API 网关，支持单分组与多分组聚合 Key（route_slug/model）、幂等重试与主备模型自动故障转移。
 provider_credential_schema:
   credential_form_schemas:
     - label:
@@ -46,5 +50,49 @@ provider_credential_schema:
       default: https://api.ainestracloud.com/v1
       type: text-input
       variable: endpoint_url
+    - label:
+        en_US: Default Multi-Group Route Slug (Optional)
+        zh_Hans: 默认多分组路由前缀（可选）
+      placeholder:
+        en_US: e.g. claude-max or chatgpt-pro (leave blank for single-group keys)
+        zh_Hans: 如 claude-max 或 chatgpt-pro（单分组 Key 留空）
+      required: false
+      type: text-input
+      variable: route_slug
+model_credential_schema:
+  model:
+    label:
+      en_US: Model Name (or route_slug/model)
+      zh_Hans: 模型名称（或 route_slug/model）
+    placeholder:
+      en_US: e.g. deepseek-v4-pro or claude-max/claude-opus-5-6
+      zh_Hans: 例如 deepseek-v4-pro 或 claude-max/claude-opus-5-6
+  credential_form_schemas:
+    - label:
+        en_US: API Key
+        zh_Hans: API Key
+      placeholder:
+        en_US: Enter your Ainestra Cloud API Key
+        zh_Hans: 在此输入您的 Ainestra Cloud API Key
+      required: true
+      type: secret-input
+      variable: api_key
+    - label:
+        en_US: API Base URL
+        zh_Hans: API Base URL
+      placeholder:
+        en_US: https://api.ainestracloud.com/v1
+        zh_Hans: https://api.ainestracloud.com/v1
+      required: false
+      default: https://api.ainestracloud.com/v1
+      type: text-input
+      variable: endpoint_url
+    - label:
+        en_US: Context Size (tokens)
+        zh_Hans: 上下文窗口大小（tokens）
+      default: "128000"
+      required: false
+      type: text-input
+      variable: context_size
 supported_model_types:
   - llm

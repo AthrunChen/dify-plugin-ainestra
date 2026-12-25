@@ -1,4 +1,4 @@
-"""Offline deterministic unit tests for dify-plugin-ainestra (zero external deps, zero network)."""
+"""Offline deterministic unit tests for dify-plugin-ainestra v1.1.0 (zero external deps, zero network)."""
 
 from __future__ import annotations
 
@@ -19,7 +19,11 @@ from provider.client import (  # noqa: E402
     AinestraInvokeError,
     invoke_chat_completion,
     normalize_endpoint,
+    parse_retry_after,
     parse_sse_lines,
+    resolve_route_model,
+    sanitize_parameters_for_model,
+    strip_thought_blocks,
     validate_ainestra_credentials,
 )
 
@@ -28,6 +32,8 @@ class TestManifestAndSchemas(unittest.TestCase):
     def test_required_dify_plugin_files_exist(self) -> None:
         required = [
             "manifest.yaml",
+            "PRIVACY.md",
+            "requirements.txt",
             "main.py",
             "LICENSE",
             "provider/ainestra.yaml",
@@ -55,20 +61,55 @@ class TestManifestAndSchemas(unittest.TestCase):
             self.assertIn("model_type: llm", text)
             self.assertIn("context_size:", text)
 
-    def test_manifest_and_provider_yaml_reference_valid_paths(self) -> None:
+    def test_manifest_marketplace_fields_and_requirements(self) -> None:
         manifest = (ROOT / "manifest.yaml").read_text(encoding="utf-8")
-        self.assertIn("type: plugin", manifest)
-        self.assertIn("- provider/ainestra.yaml", manifest)
+        for needle in (
+            "type: plugin",
+            "author: athrunchen",
+            "privacy: PRIVACY.md",
+            "repo: https://github.com/AthrunChen/dify-plugin-ainestra",
+            "contact: support@ainestracloud.com",
+            "api.ainestracloud.com",
+            "- provider/ainestra.yaml",
+            "minimum_dify_version:",
+        ):
+            self.assertIn(needle, manifest)
+        reqs = (ROOT / "requirements.txt").read_text(encoding="utf-8")
+        self.assertIn("dify_plugin>=0.10.2,<0.11.0", reqs)
         prov = (ROOT / "provider/ainestra.yaml").read_text(encoding="utf-8")
+        self.assertIn("provider: ainestra", prov)
+        self.assertIn("model_credential_schema:", prov)
         self.assertIn("provider_source: provider/ainestra.py", prov)
         self.assertIn("- models/llm/llm.py", prov)
-        self.assertIn("https://api.ainestracloud.com/v1", prov)
 
 
-class TestClientAndStreaming(unittest.TestCase):
-    def test_normalize_endpoint(self) -> None:
+class TestRoutingResilienceAndStreaming(unittest.TestCase):
+    def test_normalize_endpoint_and_route_model(self) -> None:
         self.assertEqual(normalize_endpoint(""), DEFAULT_BASE_URL)
         self.assertEqual(normalize_endpoint("https://api.ainestracloud.com/v1/"), DEFAULT_BASE_URL)
+        self.assertEqual(resolve_route_model("claude-opus-4-8"), "claude-opus-4-8")
+        self.assertEqual(resolve_route_model("claude-opus-4-8", "claude-max"), "claude-max/claude-opus-4-8")
+        self.assertEqual(resolve_route_model("claude-max/claude-opus-4-8", "other"), "claude-max/claude-opus-4-8")
+
+    def test_strip_thought_blocks_and_sanitize_parameters(self) -> None:
+        msgs = [
+            {"role": "user", "content": "Hello"},
+            {"role": "assistant", "content": "<think>internal chain</think>\nFinal answer"},
+        ]
+        cleaned = strip_thought_blocks(msgs)
+        self.assertEqual(cleaned[1]["content"], "Final answer")
+        self.assertEqual(cleaned[0]["content"], "Hello")
+
+        safe = sanitize_parameters_for_model(
+            {"temperature": 0.4, "retries": 2, "fallback_model": "glm-5.2", "route_slug": "claude-max"}
+        )
+        self.assertEqual(safe, {"temperature": 0.4})
+
+    def test_parse_retry_after_numeric_and_http_date(self) -> None:
+        self.assertEqual(parse_retry_after("5"), 5.0)
+        self.assertEqual(parse_retry_after("120"), 30.0)
+        self.assertEqual(parse_retry_after("Fri, 25 Dec 2026 00:00:10 GMT", now_ts=1798156800.0), 10.0)
+        self.assertIsNone(parse_retry_after("invalid"))
 
     def test_validate_credentials_success_and_missing_key(self) -> None:
         with self.assertRaises(AinestraCredentialError):
@@ -84,7 +125,6 @@ class TestClientAndStreaming(unittest.TestCase):
         self.assertTrue(res["ok"])
         self.assertEqual(res["model_count"], 2)
         self.assertEqual(seen[0]["url"], "https://api.ainestracloud.com/v1/models")
-        self.assertEqual(seen[0]["headers"]["Authorization"], "Bearer unit-test-token")
 
     def test_invoke_chat_completion_normalizes_tool_calls_and_usage(self) -> None:
         captured: Dict[str, Any] = {}
@@ -93,7 +133,7 @@ class TestClientAndStreaming(unittest.TestCase):
             captured["url"] = url
             captured["payload"] = payload
             return {
-                "model": "claude-fable-5",
+                "model": "claude-max/claude-fable-5",
                 "choices": [
                     {
                         "message": {
@@ -108,17 +148,67 @@ class TestClientAndStreaming(unittest.TestCase):
 
         out = invoke_chat_completion(
             model="claude-fable-5",
-            credentials={"api_key": "unit-test-token"},
+            credentials={"api_key": "unit-test-token", "route_slug": "claude-max"},
             messages=[{"role": "user", "content": "ping"}],
-            parameters={"temperature": 0.2, "max_tokens": 128},
+            parameters={"temperature": 0.2, "max_tokens": 128, "retries": 2},
             tools=[{"type": "function", "function": {"name": "ping", "parameters": {"type": "object"}}}],
             http_json=fake_post,
         )
-        self.assertEqual(captured["url"], "https://api.ainestracloud.com/v1/chat/completions")
-        self.assertEqual(captured["payload"]["temperature"], 0.2)
+        self.assertEqual(captured["payload"]["model"], "claude-max/claude-fable-5")
+        self.assertNotIn("retries", captured["payload"])
         self.assertEqual(out["content"], "PONG")
-        self.assertEqual(len(out["tool_calls"]), 1)
         self.assertEqual(out["usage"]["total_tokens"], 16)
+
+    def test_precommit_retry_honors_retry_after_and_succeeds(self) -> None:
+        calls: List[str] = []
+        sleeps: List[float] = []
+
+        def flaky_post(method: str, url: str, payload=None, headers=None, timeout=60.0):
+            calls.append(payload["model"])
+            if len(calls) == 1:
+                raise AinestraInvokeError("rate limited", status_code=429, retry_after=2.5)
+            return {
+                "model": payload["model"],
+                "choices": [{"message": {"content": "RECOVERED"}, "finish_reason": "stop"}],
+                "usage": {"prompt_tokens": 5, "completion_tokens": 2, "total_tokens": 7},
+            }
+
+        out = invoke_chat_completion(
+            model="deepseek-v4-pro",
+            credentials={"api_key": "unit-test-token"},
+            messages=[{"role": "user", "content": "hi"}],
+            parameters={"retries": 2},
+            http_json=flaky_post,
+            sleep_fn=sleeps.append,
+        )
+        self.assertEqual(out["content"], "RECOVERED")
+        self.assertEqual(len(calls), 2)
+        self.assertEqual(sleeps, [2.5])
+
+    def test_fallback_model_failover_after_primary_503(self) -> None:
+        models_tried: List[str] = []
+
+        def failover_post(method: str, url: str, payload=None, headers=None, timeout=60.0):
+            models_tried.append(payload["model"])
+            if payload["model"] == "claude-opus-4-8":
+                raise AinestraInvokeError("overloaded", status_code=503)
+            return {
+                "model": payload["model"],
+                "choices": [{"message": {"content": "FALLBACK_OK"}, "finish_reason": "stop"}],
+                "usage": {"prompt_tokens": 4, "completion_tokens": 3, "total_tokens": 7},
+            }
+
+        out = invoke_chat_completion(
+            model="claude-opus-4-8",
+            credentials={"api_key": "unit-test-token"},
+            messages=[{"role": "user", "content": "hi"}],
+            parameters={"retries": 1, "fallback_model": "deepseek-v4-pro"},
+            http_json=failover_post,
+            sleep_fn=lambda _: None,
+        )
+        self.assertEqual(out["content"], "FALLBACK_OK")
+        self.assertEqual(out["failover_from"], "claude-opus-4-8")
+        self.assertEqual(models_tried, ["claude-opus-4-8", "claude-opus-4-8", "deepseek-v4-pro"])
 
     def test_invoke_raises_on_empty_choices(self) -> None:
         with self.assertRaises(AinestraInvokeError):

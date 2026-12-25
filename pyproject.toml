@@ -1,15 +1,11 @@
 [project]
 name = "dify-plugin-ainestra"
-version = "1.0.0"
-description = "Official-schema Dify model provider plugin for Ainestra Cloud (Claude, GPT, DeepSeek, GLM, Kimi)."
-license = { file = "LICENSE" }
+version = "1.1.0"
+description = "Official-schema Dify model provider plugin for Ainestra Cloud with multi-group route_slug routing, Retry-After pre-commit retries, and fallback model failover."
 readme = "README.md"
+license = { text = "Apache-2.0" }
 requires-python = ">=3.10"
-dependencies = []
-
-[project.optional-dependencies]
-dify = ["dify_plugin>=0.2.0"]
-
-[project.urls]
-Repository = "https://github.com/AthrunChen/dify-plugin-ainestra"
-Documentation = "https://docs.ainestracloud.com/?utm_source=github&utm_medium=oss&utm_campaign=dify-plugin-ainestra"
+dependencies = [
+    "dify_plugin>=0.10.2,<0.11.0",
+    "requests>=2.32.4,<3.0.0",
+]
