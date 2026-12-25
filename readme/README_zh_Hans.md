@@ -1,6 +1,6 @@
 # Ainestra Cloud — Dify 模型供应商插件
 
-面向 **[Ainestra Cloud](https://ainestracloud.com/zh-hans/?utm_source=github&utm_medium=oss&utm_campaign=dify-plugin-ainestra)**（`https://api.ainestracloud.com/v1`）的官方规范 Dify 模型供应商插件（已正式上架 **[Dify 官方插件市场](https://marketplace.dify.ai/plugins/athrunchen/ainestra)**，[`langgenius/dify-plugins#4512`](https://github.com/langgenius/dify-plugins/pull/4512)），使用单个 API Key 统一接入 Claude、GPT、Gemini、DeepSeek、GLM 与 Kimi 等前沿模型。
+面向 **[Ainestra Cloud](https://ainestracloud.com/zh-hans/?utm_source=github&utm_medium=oss&utm_campaign=dify-plugin-ainestra)**（`https://api.ainestracloud.com/v1`）的官方规范 Dify 模型供应商插件（已正式上架 **[Dify 官方插件市场](https://marketplace.dify.ai/plugins/athrunchen/ainestra)**，[`langgenius/dify-plugins#4512`](https://github.com/langgenius/dify-plugins/pull/4512)），单 Key 预置 **20 款前沿热门模型**（Claude Opus/Sonnet 5.6、GPT-6.3/6.2、Gemini 4/3.8/3.1、DeepSeek V4/V4.1、GLM 5.3、Kimi K3/K2.7-Code、Qwen 3.8 Max、MiniMax M3）。
 
 - **Dify 官方市场一键安装**：https://marketplace.dify.ai/plugins/athrunchen/ainestra
 - **配套多模态工作流工具插件（视频 / 生图 / 音乐 / 3D）**：https://github.com/AthrunChen/dify-plugin-ainestra-multimodal

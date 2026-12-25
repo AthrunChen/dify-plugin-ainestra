@@ -52,7 +52,24 @@ class TestManifestAndSchemas(unittest.TestCase):
             for line in (ROOT / "models/llm/_position.yaml").read_text(encoding="utf-8").splitlines()
             if line.strip().startswith("- ")
         ]
-        self.assertEqual(len(pos_lines), 8)
+        self.assertEqual(len(pos_lines), 20)
+        for must_have in (
+            "claude-opus-5-6",
+            "claude-sonnet-5-6",
+            "gpt-6.3-astra",
+            "gpt-6.2-sol",
+            "gemini-4-carbon",
+            "gemini-3.8-flash",
+            "gemini-3.1-pro",
+            "deepseek-v4-pro",
+            "deepseek-v4.1-flash",
+            "glm-5.3-flash",
+            "kimi-k3",
+            "kimi-k2.7-code",
+            "qwen-3.8-max",
+            "minimax-m3",
+        ):
+            self.assertIn(must_have, pos_lines)
         for model_id in pos_lines:
             yaml_path = ROOT / "models/llm" / f"{model_id}.yaml"
             self.assertTrue(yaml_path.exists(), f"Missing YAML for {model_id}")

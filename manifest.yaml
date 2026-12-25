@@ -1,4 +1,4 @@
-version: 1.1.0
+version: 1.2.0
 type: plugin
 author: athrunchen
 name: ainestra
@@ -6,8 +6,8 @@ label:
   en_US: Ainestra Cloud
   zh_Hans: Ainestra Cloud
 description:
-  en_US: Unified multi-protocol AI gateway (Claude, GPT, Gemini, DeepSeek, GLM, Kimi) on one API key with multi-group route_slug routing, Retry-After pre-commit retries, and automatic fallback model failover.
-  zh_Hans: Ainestra Cloud 统一多协议 AI 网关，使用单个 API Key 调用 Claude、GPT、Gemini、DeepSeek、GLM 与 Kimi，内置多分组 route_slug 路由、Retry-After 幂等重试与主备模型自动故障转移。
+  en_US: Unified multi-protocol AI gateway featuring frontier models (Claude Opus/Sonnet 5.6, GPT-6.3/6.2, Gemini 4/3.8, DeepSeek V4/V4.1, GLM 5.3, Kimi K3, Qwen 3.8 Max, MiniMax M3) on one API key with route_slug routing, Retry-After retries, and fallback_model failover.
+  zh_Hans: Ainestra Cloud 统一多协议 AI 网关，单 Key 覆盖前沿旗舰模型（Claude 5.6、GPT-6.3/6.2、Gemini 4/3.8、DeepSeek V4/V4.1、GLM 5.3、Kimi K3、Qwen 3.8 Max、MiniMax M3），内置多分组路由、Retry-After 重试与主备容灾切换。
 icon: icon.svg
 icon_dark: icon-dark.svg
 tags:

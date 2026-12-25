@@ -1,0 +1,61 @@
+model: claude-sonnet-5-6
+label:
+  en_US: Claude Sonnet 5.6 (Ainestra)
+model_type: llm
+features:
+  - agent-thought
+  - tool-call
+  - multi-tool-call
+  - stream-tool-call
+  - vision
+  - structured-output
+model_properties:
+  mode: chat
+  context_size: 200000
+parameter_rules:
+  - name: temperature
+    use_template: temperature
+  - name: max_tokens
+    use_template: max_tokens
+    default: 4096
+    min: 1
+    max: 64000
+  - name: retries
+    label:
+      en_US: Pre-Commit Retries
+      zh_Hans: 幂等重试次数
+    type: int
+    required: false
+    default: 0
+    min: 0
+    max: 3
+    help:
+      en_US: Retries connection failures and HTTP 429/500/502/503 before streaming begins (honors Retry-After, capped at 30s).
+      zh_Hans: 仅在流式输出前对连接失败或 HTTP 429/500/502/503 执行重试（遵循 Retry-After，总等待不超过 30 秒）。
+  - name: fallback_model
+    label:
+      en_US: Fallback Model
+      zh_Hans: 备用故障转移模型
+    type: string
+    required: false
+    options:
+      - gpt-6.2-sol
+      - gemini-3.8-flash
+      - deepseek-v4-pro
+      - deepseek-v4.1-flash
+      - glm-5.3-flash
+      - kimi-k3
+      - qwen-3.8-max
+      - minimax-m3
+    help:
+      en_US: Secondary model invoked once if the primary model fails pre-commit after retries.
+      zh_Hans: 主模型重试后仍失败时，自动切换至该备用模型执行一次故障转移。
+  - name: route_slug
+    label:
+      en_US: Multi-Group Route Slug (Optional)
+      zh_Hans: 多分组路由前缀（可选）
+    type: string
+    required: false
+    help:
+      en_US: Optional Ainestra multi-group route slug prefix (e.g. claude-max, chatgpt-pro, gemini, deepseek-pro).
+      zh_Hans: 可选 Ainestra 多分组聚合 Key 路由前缀（如 claude-max、chatgpt-pro、gemini、deepseek-pro）。

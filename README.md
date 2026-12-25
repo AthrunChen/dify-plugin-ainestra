@@ -3,7 +3,7 @@
 [![Dify Marketplace](https://img.shields.io/badge/Dify%20Marketplace-Live%20Plugin-155EEF)](https://marketplace.dify.ai/plugins/athrunchen/ainestra)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](./LICENSE)
 
-Official-schema Dify model provider plugin (**live on [Official Dify Marketplace](https://marketplace.dify.ai/plugins/athrunchen/ainestra)** via [`langgenius/dify-plugins#4512`](https://github.com/langgenius/dify-plugins/pull/4512)) for **[Ainestra Cloud](https://ainestracloud.com/?utm_source=github&utm_medium=oss&utm_campaign=dify-plugin-ainestra)** (`https://api.ainestracloud.com/v1`), providing unified access to Claude, GPT, Gemini, DeepSeek, GLM, and Kimi models on a single API key.
+Official-schema Dify model provider plugin (**live on [Official Dify Marketplace](https://marketplace.dify.ai/plugins/athrunchen/ainestra)** via [`langgenius/dify-plugins#4512`](https://github.com/langgenius/dify-plugins/pull/4512)) for **[Ainestra Cloud](https://ainestracloud.com/?utm_source=github&utm_medium=oss&utm_campaign=dify-plugin-ainestra)** (`https://api.ainestracloud.com/v1`), providing unified access to frontier models (**Claude Opus/Sonnet 5.6, GPT-6.3/6.2, Gemini 4/3.8/3.1, DeepSeek V4/V4.1, GLM 5.3, Kimi K3/K2.7-Code, Qwen 3.8 Max, MiniMax M3**) on a single API key.
 
 - **Install from Official Dify Marketplace**: https://marketplace.dify.ai/plugins/athrunchen/ainestra
 - **Companion Multimodal Workflow Tool Plugin (Video / Image / Music / 3D)**: https://github.com/AthrunChen/dify-plugin-ainestra-multimodal
@@ -21,16 +21,15 @@ Official-schema Dify model provider plugin (**live on [Official Dify Marketplace
 4. **Reasoning History Hygiene**: Automatically strips leading `<think>...</think>` blocks from prior assistant turns before forwarding follow-up requests.
 5. **Privacy-Preserving Calls**: Dify end-user IDs (`user`) are intentionally omitted from outbound API requests; credentials are validated via zero-cost `GET /v1/models`.
 
-## Predefined Models
+## Predefined Frontier Models (20 Models Across 8 Families)
 
-- `claude-fable-5`
-- `claude-opus-4-8`
-- `gpt-5.6-sol`
-- `gpt-5.6-terra`
-- `gpt-5.6-luna`
-- `deepseek-v4-pro`
-- `glm-5.2`
-- `kimi-k3`
+- **Anthropic Claude**: `claude-opus-5-6`, `claude-sonnet-5-6`, `claude-fable-5`, `claude-opus-4-8`
+- **OpenAI GPT**: `gpt-6.3-astra`, `gpt-6.2-sol`, `gpt-5.6-sol`, `gpt-5.6-terra`, `gpt-5.6-luna`
+- **Google Gemini**: `gemini-4-carbon`, `gemini-3.8-flash`, `gemini-3.1-pro`
+- **DeepSeek**: `deepseek-v4-pro`, `deepseek-v4.1-flash`
+- **Zhipu GLM**: `glm-5.3-flash`, `glm-5.2`
+- **Moonshot Kimi**: `kimi-k3`, `kimi-k2.7-code`
+- **Alibaba Qwen & MiniMax**: `qwen-3.8-max`, `minimax-m3`
 
 Any additional model authorized on your Ainestra Cloud key can be configured via **Customizable Model** (`model_credential_schema`).
 
