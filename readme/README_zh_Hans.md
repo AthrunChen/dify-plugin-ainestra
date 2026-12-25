@@ -1,7 +1,8 @@
 # Ainestra Cloud — Dify 模型供应商插件
 
-面向 **[Ainestra Cloud](https://ainestracloud.com/zh-hans/?utm_source=github&utm_medium=oss&utm_campaign=dify-plugin-ainestra)**（`https://api.ainestracloud.com/v1`）的官方规范 Dify 模型供应商插件，使用单个 API Key 统一接入 Claude、GPT、Gemini、DeepSeek、GLM 与 Kimi 等前沿模型。
+面向 **[Ainestra Cloud](https://ainestracloud.com/zh-hans/?utm_source=github&utm_medium=oss&utm_campaign=dify-plugin-ainestra)**（`https://api.ainestracloud.com/v1`）的官方规范 Dify 模型供应商插件（已正式上架 **[Dify 官方插件市场](https://marketplace.dify.ai/plugins/athrunchen/ainestra)**，[`langgenius/dify-plugins#4512`](https://github.com/langgenius/dify-plugins/pull/4512)），使用单个 API Key 统一接入 Claude、GPT、Gemini、DeepSeek、GLM 与 Kimi 等前沿模型。
 
+- **Dify 官方市场一键安装**：https://marketplace.dify.ai/plugins/athrunchen/ainestra
 - **官网与获取 API Key**：https://ainestracloud.com/zh-hans/?utm_source=github&utm_medium=oss&utm_campaign=dify-plugin-ainestra
 - **开发文档中心**：https://docs.ainestracloud.com/
 - **实时状态观测台**：https://ainestracloud.com/zh-hans/status/
