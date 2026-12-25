@@ -6,6 +6,7 @@
 Official-schema Dify model provider plugin (**live on [Official Dify Marketplace](https://marketplace.dify.ai/plugins/athrunchen/ainestra)** via [`langgenius/dify-plugins#4512`](https://github.com/langgenius/dify-plugins/pull/4512)) for **[Ainestra Cloud](https://ainestracloud.com/?utm_source=github&utm_medium=oss&utm_campaign=dify-plugin-ainestra)** (`https://api.ainestracloud.com/v1`), providing unified access to Claude, GPT, Gemini, DeepSeek, GLM, and Kimi models on a single API key.
 
 - **Install from Official Dify Marketplace**: https://marketplace.dify.ai/plugins/athrunchen/ainestra
+- **Companion Multimodal Workflow Tool Plugin (Video / Image / Music / 3D)**: https://github.com/AthrunChen/dify-plugin-ainestra-multimodal
 - **Official Website & Get API Key**: https://ainestracloud.com/?utm_source=github&utm_medium=oss&utm_campaign=dify-plugin-ainestra
 - **Source Repository**: https://github.com/AthrunChen/dify-plugin-ainestra
 - **Documentation Hub**: https://docs.ainestracloud.com/
