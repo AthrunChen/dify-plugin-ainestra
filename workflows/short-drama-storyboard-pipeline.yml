@@ -1,0 +1,150 @@
+app:
+  description: >-
+    1-Click Short-Drama & AI Video Storyboard Pipeline powered by Ainestra Cloud
+    (athrunchen/ainestra): locks character visual traits with claude-sonnet-5-6,
+    compiles production shot-by-shot JSON prompts with deepseek-v4-pro for
+    gpt-image-2.6-sunburst keyframes, kling-v3-pro / seedance-2.0-mini-720p video
+    renders, and suno-v6 / flowmusic-v1 background music.
+  icon: "\U0001F3AC"
+  icon_background: "#F3E8FF"
+  mode: workflow
+  name: Ainestra Short-Drama Storyboard & Multimodal Prompt Pipeline
+  use_icon_as_answer_icon: false
+kind: app
+version: 0.1.5
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      enabled: false
+    opening_statement: ""
+    retriever_resource:
+      enabled: false
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    text_to_speech:
+      enabled: false
+  graph:
+    edges:
+      - id: edge-start-bible
+        source: start
+        sourceHandle: source
+        target: character_bible_llm
+        targetHandle: target
+        type: custom
+      - id: edge-bible-shots
+        source: character_bible_llm
+        sourceHandle: source
+        target: shot_compiler_llm
+        targetHandle: target
+        type: custom
+      - id: edge-shots-end
+        source: shot_compiler_llm
+        sourceHandle: source
+        target: end_storyboard
+        targetHandle: target
+        type: custom
+    nodes:
+      - id: start
+        type: custom
+        data:
+          title: Story Brief Input
+          type: start
+          variables:
+            - label: Story Premise
+              max_length: 4000
+              required: true
+              type: paragraph
+              variable: premise
+            - label: Aspect Ratio
+              options:
+                - "9:16"
+                - "16:9"
+                - "3:4"
+              required: true
+              type: select
+              variable: aspect_ratio
+            - label: Shot Count
+              options:
+                - "4"
+                - "6"
+                - "8"
+              required: true
+              type: select
+              variable: shot_count
+      - id: character_bible_llm
+        type: custom
+        data:
+          title: Lock Character & Style Bible (Claude Sonnet 5.6)
+          type: llm
+          context:
+            enabled: false
+          model:
+            completion_params:
+              fallback_model: gpt-6.2-sol
+              max_tokens: 2048
+              retries: 2
+              temperature: 0.4
+            mode: chat
+            name: claude-sonnet-5-6
+            provider: athrunchen/ainestra/ainestra
+          prompt_template:
+            - role: system
+              text: >-
+                You are an AI film director. Produce a concise Character & Visual
+                Style Bible (immutable character traits, wardrobe, color palette,
+                lighting style, and recurring props) so downstream image and video
+                models keep visual identity consistent across every shot.
+            - role: user
+              text: >-
+                Aspect ratio: {{#start.aspect_ratio#}}
+                Target shots: {{#start.shot_count#}}
+                Story premise: {{#start.premise#}}
+      - id: shot_compiler_llm
+        type: custom
+        data:
+          title: Compile Shot JSON for Frontier Multimodal Models (DeepSeek V4 Pro)
+          type: llm
+          context:
+            enabled: false
+          model:
+            completion_params:
+              fallback_model: kimi-k2.7-code
+              max_tokens: 4096
+              retries: 2
+              temperature: 0.3
+            mode: chat
+            name: deepseek-v4-pro
+            provider: athrunchen/ainestra/ainestra
+          prompt_template:
+            - role: system
+              text: >-
+                Return valid JSON with keys: style_prefix, music_cue (targeting
+                suno-v6 or flowmusic-v1 with BPM and mood), and shots[] (each shot
+                containing shot_id, duration_sec, camera_move, keyframe_prompt for
+                gpt-image-2.6-sunburst or gemini-nano-banana-3, video_prompt for
+                kling-v3-pro or seedance-2.0-mini-720p, and narration).
+            - role: user
+              text: >-
+                Aspect ratio: {{#start.aspect_ratio#}}
+                Shot count: {{#start.shot_count#}}
+                Character & Style Bible:
+                {{#character_bible_llm.text#}}
+      - id: end_storyboard
+        type: custom
+        data:
+          title: Storyboard & Prompts Output
+          type: end
+          outputs:
+            - value_selector:
+                - character_bible_llm
+                - text
+              variable: character_bible
+            - value_selector:
+                - shot_compiler_llm
+                - text
+              variable: storyboard_json

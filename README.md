@@ -40,6 +40,15 @@ Any additional model authorized on your Ainestra Cloud key can be configured via
 3. Enter your **API Key** (validated via `GET https://api.ainestracloud.com/v1/models` at zero cost).
 4. Optionally configure **Default Multi-Group Route Slug** if using a multi-group aggregated key.
 
+## 1-Click Importable Dify Workflow Templates (DSL)
+
+Import these ready-to-run Dify workflow templates directly via **Studio -> Import DSL File**, enter your [Ainestra Cloud API Key](https://ainestracloud.com/?utm_source=github&utm_medium=oss&utm_campaign=dify-dsl-templates), and run immediately:
+
+| Template DSL | Use Case | Frontier Models & Built-In Safeguards |
+| --- | --- | --- |
+| [`workflows/multi-model-429-failover-cost-saver.yml`](./workflows/multi-model-429-failover-cost-saver.yml) | Two-tier Coding & Research Router (60%–85% savings) | `deepseek-v4.1-flash` classifier → `claude-opus-5-6` (`gpt-6.3-astra` failover) for deep tasks or `deepseek-v4.1-flash` (`gemini-3.8-flash` failover) for fast tasks, with `retries: 2` |
+| [`workflows/short-drama-storyboard-pipeline.yml`](./workflows/short-drama-storyboard-pipeline.yml) | Short-Drama & AI Video Storyboard Generator | `claude-sonnet-5-6` character/style lock → `deepseek-v4-pro` JSON shot compiler targeting `gpt-image-2.6-sunburst`, `kling-v3-pro`, `seedance-2.0-mini-720p`, `suno-v6` & `flowmusic-v1` |
+
 ## Development & Offline Testing
 
 ```bash

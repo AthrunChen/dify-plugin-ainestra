@@ -3,4 +3,5 @@
 __pycache__/
 *.py[cod]
 tests/
+workflows/
 .DS_Store

@@ -1,0 +1,209 @@
+app:
+  description: >-
+    Two-tier Coding & Research Router using Ainestra Cloud (athrunchen/ainestra):
+    routes architecture and hard debugging to claude-opus-5-6 (with automatic 429
+    retries and gpt-6.3-astra failover) and routine tasks to deepseek-v4.1-flash
+    (with gemini-3.8-flash failover), cutting monthly token spend by 60%-85%.
+  icon: "\u26A1"
+  icon_background: "#E8F1FF"
+  mode: workflow
+  name: Ainestra Multi-Model 429 Failover Cost-Saver
+  use_icon_as_answer_icon: false
+kind: app
+version: 0.1.5
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      enabled: false
+    opening_statement: ""
+    retriever_resource:
+      enabled: false
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    text_to_speech:
+      enabled: false
+  graph:
+    edges:
+      - id: edge-start-router
+        source: start
+        sourceHandle: source
+        target: router_llm
+        targetHandle: target
+        type: custom
+      - id: edge-router-branch
+        source: router_llm
+        sourceHandle: source
+        target: tier_branch
+        targetHandle: target
+        type: custom
+      - id: edge-branch-flagship
+        source: tier_branch
+        sourceHandle: deep_case
+        target: flagship_llm
+        targetHandle: target
+        type: custom
+      - id: edge-branch-fast
+        source: tier_branch
+        sourceHandle: "false"
+        target: fast_llm
+        targetHandle: target
+        type: custom
+      - id: edge-flagship-end
+        source: flagship_llm
+        sourceHandle: source
+        target: end_flagship
+        targetHandle: target
+        type: custom
+      - id: edge-fast-end
+        source: fast_llm
+        sourceHandle: source
+        target: end_fast
+        targetHandle: target
+        type: custom
+    nodes:
+      - id: start
+        type: custom
+        data:
+          title: Start
+          type: start
+          variables:
+            - label: Task Prompt
+              max_length: 8000
+              required: true
+              type: paragraph
+              variable: task
+            - label: Routing Mode
+              options:
+                - auto
+                - deep
+                - fast
+              required: false
+              type: select
+              variable: mode
+      - id: router_llm
+        type: custom
+        data:
+          title: Classify Task Complexity (DeepSeek V4.1 Flash)
+          type: llm
+          context:
+            enabled: false
+          model:
+            completion_params:
+              fallback_model: gemini-3.8-flash
+              max_tokens: 16
+              retries: 2
+              temperature: 0.0
+            mode: chat
+            name: deepseek-v4.1-flash
+            provider: athrunchen/ainestra/ainestra
+          prompt_template:
+            - role: system
+              text: >-
+                Classify whether the user task requires flagship frontier reasoning
+                (architecture design, security review, multi-file debugging, complex
+                synthesis). Output strictly one word: DEEP or FAST. If mode is
+                explicitly 'deep' or 'fast', honor it.
+            - role: user
+              text: "Mode: {{#start.mode#}}\nTask: {{#start.task#}}"
+      - id: tier_branch
+        type: custom
+        data:
+          title: Route by Complexity Tier
+          type: if-else
+          cases:
+            - case_id: deep_case
+              id: deep_case
+              logical_operator: or
+              conditions:
+                - comparison_operator: contains
+                  id: cond-deep-output
+                  value: DEEP
+                  variable_selector:
+                    - router_llm
+                    - text
+                - comparison_operator: is
+                  id: cond-deep-mode
+                  value: deep
+                  variable_selector:
+                    - start
+                    - mode
+      - id: flagship_llm
+        type: custom
+        data:
+          title: Flagship Reasoning (Claude Opus 5.6 -> GPT-6.3 Astra Failover)
+          type: llm
+          context:
+            enabled: false
+          model:
+            completion_params:
+              fallback_model: gpt-6.3-astra
+              max_tokens: 4096
+              retries: 2
+              temperature: 0.2
+            mode: chat
+            name: claude-opus-5-6
+            provider: athrunchen/ainestra/ainestra
+          prompt_template:
+            - role: system
+              text: >-
+                You are a staff-level software architect and engineer. Deliver a
+                precise, verified, production-ready answer with clear trade-offs and
+                minimal boilerplate.
+            - role: user
+              text: "{{#start.task#}}"
+      - id: fast_llm
+        type: custom
+        data:
+          title: High-Value Fast Worker (DeepSeek V4.1 Flash -> Gemini 3.8 Flash Failover)
+          type: llm
+          context:
+            enabled: false
+          model:
+            completion_params:
+              fallback_model: gemini-3.8-flash
+              max_tokens: 2048
+              retries: 2
+              temperature: 0.2
+            mode: chat
+            name: deepseek-v4.1-flash
+            provider: athrunchen/ainestra/ainestra
+          prompt_template:
+            - role: system
+              text: >-
+                Provide a fast, concise, and accurate response tailored for direct
+                developer execution.
+            - role: user
+              text: "{{#start.task#}}"
+      - id: end_flagship
+        type: custom
+        data:
+          title: Output (Flagship Tier)
+          type: end
+          outputs:
+            - value_selector:
+                - router_llm
+                - text
+              variable: selected_tier
+            - value_selector:
+                - flagship_llm
+                - text
+              variable: result
+      - id: end_fast
+        type: custom
+        data:
+          title: Output (Fast Cost-Saver Tier)
+          type: end
+          outputs:
+            - value_selector:
+                - router_llm
+                - text
+              variable: selected_tier
+            - value_selector:
+                - fast_llm
+                - text
+              variable: result

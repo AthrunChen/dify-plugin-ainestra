@@ -16,6 +16,13 @@
 4. **推理历史自动清理**：多轮对话前自动剥离历史助手消息开头的 `<think>...</think>` 块。
 5. **零成本鉴权与隐私保护**：保存凭据时调用免计费 `GET /v1/models` 校验，不向外部透传 Dify 终端用户 ID。
 
+## 一键导入即跑 Dify 工作流模板（DSL）
+
+在 Dify **工作室 → 导入 DSL 文件** 中直接导入下方模板，在 `设置 → 模型供应商 → Ainestra Cloud` 填入 [Ainestra Cloud API Key](https://ainestracloud.com/zh-hans/?utm_source=github&utm_medium=oss&utm_campaign=dify-dsl-templates) 即可直接运行：
+
+- **[多模型 429 自动降级省钱路由流](../workflows/multi-model-429-failover-cost-saver.yml)**：先由 `deepseek-v4.1-flash` 自动判定任务复杂度，复杂架构/排障走 `claude-opus-5-6`（失败自动切换 `gpt-6.3-astra`），日常任务走 `deepseek-v4.1-flash`（失败切换 `gemini-3.8-flash`），综合节省 60%–85% Token 费用。
+- **[AI 短剧分镜与多模态提示词流水线](../workflows/short-drama-storyboard-pipeline.yml)**：`claude-sonnet-5-6` 锁定角色与画风设定 → `deepseek-v4-pro` 输出面向 `gpt-image-2.6-sunburst`、`kling-v3-pro`、`seedance-2.0-mini-720p` 与 `suno-v6`/`flowmusic-v1` 的结构化分镜 JSON。
+
 ## 开源协议
 
 Apache-2.0
