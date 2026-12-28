@@ -5,7 +5,7 @@
 - **Dify 官方市场一键安装（`v1.2.0`）**：https://marketplace.dify.ai/plugins/athrunchen/ainestra
 - **配套多模态工作流工具插件（已正式上架 Dify 官方市场 — 视频 / 生图 / 音乐 / 3D）**：https://marketplace.dify.ai/plugins/athrunchen/ainestra_multimodal（[源码](https://github.com/AthrunChen/dify-plugin-ainestra-multimodal) · [`langgenius/dify-plugins#4518`](https://github.com/langgenius/dify-plugins/pull/4518)）
 - **官网与获取 API Key**：https://ainestracloud.com/zh-hans/?utm_source=github&utm_medium=oss&utm_campaign=dify-plugin-ainestra
-- **开发文档中心**：https://docs.ainestracloud.com/
+- **开发文档中心**：https://docs.ainestracloud.com/?utm_source=github&utm_medium=oss&utm_campaign=dify-plugin-ainestra&utm_content=docs-zh
 - **实时状态观测台**：https://ainestracloud.com/zh-hans/status/
 
 ## 核心增强特性

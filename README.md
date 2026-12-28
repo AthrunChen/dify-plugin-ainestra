@@ -9,7 +9,7 @@ Official-schema Dify model provider plugin (**live on [Official Dify Marketplace
 - **Companion Multimodal Workflow Tool Plugin (Live on Official Dify Marketplace — Video / Image / Music / 3D)**: https://marketplace.dify.ai/plugins/athrunchen/ainestra_multimodal ([source](https://github.com/AthrunChen/dify-plugin-ainestra-multimodal) · [`langgenius/dify-plugins#4518`](https://github.com/langgenius/dify-plugins/pull/4518))
 - **Official Website & Get API Key**: https://ainestracloud.com/?utm_source=github&utm_medium=oss&utm_campaign=dify-plugin-ainestra
 - **Source Repository**: https://github.com/AthrunChen/dify-plugin-ainestra
-- **Documentation Hub**: https://docs.ainestracloud.com/
+- **Documentation Hub**: https://docs.ainestracloud.com/?utm_source=github&utm_medium=oss&utm_campaign=dify-plugin-ainestra&utm_content=docs-en
 - **Live Status**: https://ainestracloud.com/status/
 - **Chinese Documentation**: [readme/README_zh_Hans.md](readme/README_zh_Hans.md)
 
