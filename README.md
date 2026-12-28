@@ -3,10 +3,10 @@
 [![Dify Marketplace](https://img.shields.io/badge/Dify%20Marketplace-Live%20Plugin-155EEF)](https://marketplace.dify.ai/plugins/athrunchen/ainestra)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](./LICENSE)
 
-Official-schema Dify model provider plugin (**live on [Official Dify Marketplace](https://marketplace.dify.ai/plugins/athrunchen/ainestra)** via [`langgenius/dify-plugins#4512`](https://github.com/langgenius/dify-plugins/pull/4512)) for **[Ainestra Cloud](https://ainestracloud.com/?utm_source=github&utm_medium=oss&utm_campaign=dify-plugin-ainestra)** (`https://api.ainestracloud.com/v1`), providing unified access to frontier models (**Claude Opus/Sonnet 5.6, GPT-6.3/6.2, Gemini 4/3.8/3.1, DeepSeek V4/V4.1, GLM 5.3, Kimi K3/K2.7-Code, Qwen 3.8 Max, MiniMax M3**) on a single API key.
+Official-schema Dify model provider plugin (**live on [Official Dify Marketplace](https://marketplace.dify.ai/plugins/athrunchen/ainestra)** `v1.2.0` via [`langgenius/dify-plugins#4512`](https://github.com/langgenius/dify-plugins/pull/4512) & [`#4521`](https://github.com/langgenius/dify-plugins/pull/4521)) for **[Ainestra Cloud](https://ainestracloud.com/?utm_source=github&utm_medium=oss&utm_campaign=dify-plugin-ainestra)** (`https://api.ainestracloud.com/v1`), providing unified access to frontier models (**Claude Opus/Sonnet 5.6, GPT-6.3/6.2, Gemini 4/3.8/3.1, DeepSeek V4/V4.1, GLM 5.3, Kimi K3/K2.7-Code, Qwen 3.8 Max, MiniMax M3**) on a single API key.
 
-- **Install from Official Dify Marketplace**: https://marketplace.dify.ai/plugins/athrunchen/ainestra
-- **Companion Multimodal Workflow Tool Plugin (Video / Image / Music / 3D)**: https://github.com/AthrunChen/dify-plugin-ainestra-multimodal
+- **Install from Official Dify Marketplace (`v1.2.0`)**: https://marketplace.dify.ai/plugins/athrunchen/ainestra
+- **Companion Multimodal Workflow Tool Plugin (Live on Official Dify Marketplace — Video / Image / Music / 3D)**: https://marketplace.dify.ai/plugins/athrunchen/ainestra_multimodal ([source](https://github.com/AthrunChen/dify-plugin-ainestra-multimodal) · [`langgenius/dify-plugins#4518`](https://github.com/langgenius/dify-plugins/pull/4518))
 - **Official Website & Get API Key**: https://ainestracloud.com/?utm_source=github&utm_medium=oss&utm_campaign=dify-plugin-ainestra
 - **Source Repository**: https://github.com/AthrunChen/dify-plugin-ainestra
 - **Documentation Hub**: https://docs.ainestracloud.com/
